@@ -7,7 +7,7 @@
   <meta name="description" content="Óptica infantil em Matinhos: exame de vista para bebês, crianças e adolescentes, armações flexíveis e coloridas, garantia de 12 meses e entrega em até 7 dias úteis." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23DFF5EE'/%3E%3Ccircle cx='17' cy='22' r='7' fill='white' stroke='%231595B5' stroke-width='3'/%3E%3Ccircle cx='31' cy='22' r='7' fill='white' stroke='%231595B5' stroke-width='3'/%3E%3Cpath d='M24 20q0-3 0 0M18 34q6 5 12 0' stroke='%23F08A1D' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
 </head>
@@ -127,9 +127,25 @@
     <section class="section section-soft" id="colecao">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Catálogo</p>
-          <h2>Nossos <span class="hl">modelos</span></h2>
-          <p>Filtre por idade, material e cor. Preços com lente monofocal inclusa.</p>
+          <p class="eyebrow">Coleção infantil</p>
+          <h2>Armações para <span class="hl">cada fase</span></h2>
+          <p>Modelos escolhidos para acompanhar a rotina das crianças, com conforto e medidas explicadas com clareza.</p>
+        </div>
+
+        <div class="catalog-toolbar reveal">
+          <label class="catalog-search" for="catalogSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="catalogSearch" type="search" placeholder="Buscar por modelo ou cor" autocomplete="off" />
+          </label>
+          <label class="catalog-sort" for="catalogSort"><span>Ordenar por</span>
+            <select id="catalogSort">
+              <option value="featured">Destaques</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+              <option value="name">Nome A–Z</option>
+            </select>
+          </label>
+          <button class="catalog-favorites" id="catalogFavorites" type="button" aria-pressed="false">♡ <span>Ver favoritos</span></button>
         </div>
 
         <div class="catalog-filters reveal">
@@ -166,10 +182,18 @@
             </div>
           </div>
         </div>
-        <p class="count-note" id="countNote"></p>
+        <div class="catalog-results-line">
+          <p class="count-note" id="countNote" aria-live="polite"></p>
+          <button class="clear-filters hidden" id="clearFilters" type="button">Limpar busca e filtros</button>
+        </div>
 
         <div class="product-grid" id="productGrid"></div>
-        <p class="empty-state hidden" id="emptyState">Nenhum modelo com essa combinação agora. Limpe os filtros ou monte o seu no simulador abaixo.</p>
+        <div class="empty-state hidden" id="emptyState">
+          <span class="empty-state-icon" aria-hidden="true">⌕</span>
+          <strong>Nenhum modelo encontrado</strong>
+          <p>Tente outra busca ou ajuste os filtros para ver mais opções.</p>
+          <button class="btn btn-outline" id="emptyReset" type="button">Limpar filtros</button>
+        </div>
       </div>
     </section>
 
@@ -177,9 +201,9 @@
     <section class="section" id="simulador">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Experimente antes</p>
-          <h2>Monte o óculos <span class="hl">dele</span></h2>
-          <p>Escolha formato, cor e lente — o valor é atualizado na hora.</p>
+          <p class="eyebrow">Personalização</p>
+          <h2>Encontre a combinação <span class="hl">ideal</span></h2>
+          <p>Explore formatos, cores e opções de lentes. Você vê uma estimativa transparente antes de visitar a loja.</p>
         </div>
 
         <div class="builder reveal">

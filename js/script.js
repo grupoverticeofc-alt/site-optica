@@ -66,7 +66,7 @@
     { id: 8, sku: 'REF 08', name: 'Oval Verde',           brand: 'Linha Flex',  material: 'Metal',    colorKey: 'verde',    color: '#5FAE4E', colorName: 'Verde',      shape: 'oval',   ageLabel: '3 a 8 anos',  dims: 'Aro 46 · Ponte 17', cats: ['crianca'],                   price: 269, badges: ['Metal flexível', 'Ultraleve'],    bg: '#E2F2D2' },
   ];
 
-  const filters = { age: 'todos', material: 'todos', color: 'todas' };
+  const filters = { age: 'todos', material: 'todos', color: 'todas', search: '', sort: 'featured', favoritesOnly: false };
   let favorites = new Set(JSON.parse(localStorage.getItem('verkids-favs') || '[]'));
 
   function saveFavs() {
@@ -76,14 +76,25 @@
 
   function renderProducts() {
     const grid = $('#productGrid');
-    const list = PRODUCTS.filter((p) =>
+    const query = filters.search.trim().toLocaleLowerCase('pt-BR');
+    let list = PRODUCTS.filter((p) =>
       (filters.age === 'todos' || p.cats.includes(filters.age)) &&
       (filters.material === 'todos' || p.material === filters.material) &&
-      (filters.color === 'todas' || p.colorKey === filters.color)
+      (filters.color === 'todas' || p.colorKey === filters.color) &&
+      (!filters.favoritesOnly || favorites.has(p.id)) &&
+      (!query || `${p.name} ${p.brand} ${p.colorName} ${p.material} ${p.ageLabel}`.toLocaleLowerCase('pt-BR').includes(query))
     );
+    if (filters.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+    if (filters.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+    if (filters.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+
     $('#emptyState').classList.toggle('hidden', list.length > 0);
-    $('#countNote').textContent =
-      `${list.length} modelo(s) encontrado(s) · lente monofocal inclusa · até 10x sem juros`;
+    $('#countNote').textContent = `${list.length} ${list.length === 1 ? 'modelo disponível' : 'modelos disponíveis'}`;
+    $('#clearFilters').classList.toggle('hidden', filters.age === 'todos' && filters.material === 'todos' && filters.color === 'todas' && !filters.search && filters.sort === 'featured' && !filters.favoritesOnly);
+    const favoritesButton = $('#catalogFavorites');
+    favoritesButton.classList.toggle('active', filters.favoritesOnly);
+    favoritesButton.setAttribute('aria-pressed', String(filters.favoritesOnly));
+    favoritesButton.querySelector('span').textContent = filters.favoritesOnly ? 'Ver todos' : 'Ver favoritos';
 
     grid.innerHTML = list.map((p) => {
       const isFav = favorites.has(p.id);
@@ -97,13 +108,15 @@
         <div class="product-body">
           <p class="product-brand">${p.brand}</p>
           <h3>${p.name}</h3>
-          <p class="product-age">${p.ageLabel} · ${p.material} · ${p.dims}</p>
+          <p class="product-age">Indicado: ${p.ageLabel}</p>
+          <div class="product-spec"><span>${p.material}</span><span>${p.dims}</span></div>
           <div class="product-badges">${p.badges.map((b) => `<span>${b}</span>`).join('')}</div>
           <div class="product-price">
+            <small>Armação + lente monofocal</small>
             <strong>${money(p.price)}</strong>
-            <small>ou 10x de ${money(p.price / 10)} · lente inclusa</small>
+            <span>ou 10x de ${money(p.price / 10)} sem juros</span>
           </div>
-          <button class="btn btn-outline" data-try="${p.id}">Experimentar na loja</button>
+          <button class="btn btn-outline" data-try="${p.id}">Ver este modelo na loja <span aria-hidden="true">→</span></button>
         </div>
       </article>`;
     }).join('');
@@ -126,6 +139,7 @@
           toast(`${p.sku} salvo nos favoritos (${favorites.size} modelo(s)).`);
         }
         saveFavs();
+        if (filters.favoritesOnly) renderProducts();
       });
     });
 
@@ -169,19 +183,41 @@
     })
   );
 
-  $('#favBtn').addEventListener('click', () => {
-    if (favorites.size === 0) {
-      toast('Nenhum modelo salvo ainda — toque em “Favoritar” em um produto.');
-    } else {
-      const refs = [...favorites]
-        .map((id) => PRODUCTS.find((p) => p.id === id))
-        .filter(Boolean)
-        .map((p) => p.sku)
-        .join(', ');
-      toast(`Seus favoritos: ${refs}`);
+  function toggleFavoritesView() {
+    if (!favorites.size && !filters.favoritesOnly) {
+      toast('Salve um modelo no catálogo para encontrar seus favoritos aqui.');
       document.getElementById('colecao').scrollIntoView({ behavior: 'smooth' });
+      return;
     }
+    filters.favoritesOnly = !filters.favoritesOnly;
+    renderProducts();
+    document.getElementById('colecao').scrollIntoView({ behavior: 'smooth' });
+  }
+  $('#favBtn').addEventListener('click', toggleFavoritesView);
+  $('#catalogFavorites').addEventListener('click', toggleFavoritesView);
+  $('#catalogSearch').addEventListener('input', (event) => {
+    filters.search = event.target.value;
+    renderProducts();
   });
+  $('#catalogSort').addEventListener('change', (event) => {
+    filters.sort = event.target.value;
+    renderProducts();
+  });
+  function clearCatalogFilters() {
+    filters.age = 'todos';
+    filters.material = 'todos';
+    filters.color = 'todas';
+    filters.search = '';
+    filters.favoritesOnly = false;
+    $('#catalogSearch').value = '';
+    $('#catalogSort').value = 'featured';
+    $$('#ageFilterRow .chip').forEach((c) => c.classList.toggle('active', c.dataset.age === 'todos'));
+    $$('#materialFilterRow .chip').forEach((c) => c.classList.toggle('active', c.dataset.material === 'todos'));
+    $$('#colorFilterRow .color-dot').forEach((c) => c.classList.toggle('active', c.dataset.color === 'todas'));
+    renderProducts();
+  }
+  $('#clearFilters').addEventListener('click', clearCatalogFilters);
+  $('#emptyReset').addEventListener('click', clearCatalogFilters);
 
   /* ---------- Simulador ---------- */
   const builder = {
