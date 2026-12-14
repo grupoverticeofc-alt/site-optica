@@ -369,8 +369,8 @@ h3{font-size:1.22rem}
 .whatsapp-float svg{width:26px;height:26px;fill:#fff;flex:none}
 .whatsapp-label{color:#fff;font-weight:900;font-size:.92rem}
 /* ---------- Reveal ---------- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
-.reveal.visible{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.visible{opacity:1;transform:none}
 
 /* ---------- Responsivo ---------- */
 @media (max-width:1020px){
