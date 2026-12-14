@@ -24,7 +24,6 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Navegação principal">
-        <a href="#colecao">Coleção</a>
         <a href="#servicos">Serviços</a>
         <a href="#sobre">Sobre</a>
         <a href="#blog">Blog dos pais</a>
@@ -32,7 +31,6 @@
       </nav>
 
       <div class="header-actions">
-        <button class="fav-btn" id="favBtn" aria-label="Ver modelos favoritos">♥ Favoritos · <span id="favCount">0</span></button>
         <a href="#contato" class="btn btn-primary btn-sm">Agendar consulta</a>
         <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
@@ -50,7 +48,7 @@
           <p class="lead">Exame de vista para bebês, crianças e adolescentes em um ambiente pensado para elas — com armações flexíveis, coloridas e garantia de verdade. Os pais acompanham tudo.</p>
           <div class="hero-cta">
             <a href="#contato" class="btn btn-primary btn-lg">Agende uma consulta</a>
-            <a href="#colecao" class="btn btn-white btn-lg">Conheça nossos modelos</a>
+            <a href="#medidas" class="btn btn-white btn-lg">Guia de tamanhos</a>
           </div>
           <ul class="hero-trust">
             <li><strong>12 meses</strong><span>de garantia anti-quebra</span></li>
@@ -88,179 +86,37 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Para cada idade</p>
-          <h2>Um modelo para <span class="hl">cada fase</span></h2>
-          <p>Toque em uma faixa etária para ver os modelos recomendados no catálogo.</p>
+          <h2>Cuidado para <span class="hl">cada fase</span></h2>
+          <p>Encontre orientações de tamanho e conforto para cada fase.</p>
         </div>
         <div class="age-grid">
-          <button class="age-card age-mint reveal" data-age-filter="bebe">
+          <button class="age-card age-mint reveal" data-age-guide="bebe">
             <span class="age-photo"><img src="assets/img/bebe-oculos.jpg" alt="Bebê brincando com óculos de faixinha" /></span>
             <span class="age-body">
               <span class="age-chip">0 a 2 anos</span>
               <strong>Bebês</strong>
               <span>Ultraleves, com faixa elástica e acabamento macio.</span>
-              <span class="age-link">Ver modelos →</span>
+              <span class="age-link">Ver medidas →</span>
             </span>
           </button>
-          <button class="age-card age-sky reveal" data-age-filter="crianca">
+          <button class="age-card age-sky reveal" data-age-guide="crianca">
             <span class="age-photo"><img src="assets/img/hero-crianca.jpg" alt="Criança sorrindo com óculos coloridos" /></span>
             <span class="age-body">
               <span class="age-chip">3 a 7 anos</span>
               <strong>Crianças</strong>
               <span>Flexíveis e resistentes para escola, mochila e brincadeira.</span>
-              <span class="age-link">Ver modelos →</span>
+              <span class="age-link">Ver medidas →</span>
             </span>
           </button>
-          <button class="age-card age-sun reveal" data-age-filter="tween">
+          <button class="age-card age-sun reveal" data-age-guide="tween">
             <span class="age-photo"><img src="assets/img/teen-oculos.jpg" alt="Pré-adolescente com óculos e skate" /></span>
             <span class="age-body">
               <span class="age-chip">8 a 12 anos</span>
               <strong>Pré-adolescentes</strong>
               <span>Design atual, leve e pronto para a rotina esportiva.</span>
-              <span class="age-link">Ver modelos →</span>
+              <span class="age-link">Ver medidas →</span>
             </span>
           </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CATÁLOGO ===== -->
-    <section class="section section-soft" id="colecao">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Coleção infantil</p>
-          <h2>Armações para <span class="hl">cada fase</span></h2>
-          <p>Modelos escolhidos para acompanhar a rotina das crianças, com conforto e medidas explicadas com clareza.</p>
-        </div>
-
-        <div class="catalog-toolbar reveal">
-          <label class="catalog-search" for="catalogSearch">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-            <input id="catalogSearch" type="search" placeholder="Buscar por modelo ou cor" autocomplete="off" />
-          </label>
-          <label class="catalog-sort" for="catalogSort"><span>Ordenar por</span>
-            <select id="catalogSort">
-              <option value="featured">Destaques</option>
-              <option value="price-asc">Menor preço</option>
-              <option value="price-desc">Maior preço</option>
-              <option value="name">Nome A–Z</option>
-            </select>
-          </label>
-          <button class="catalog-favorites" id="catalogFavorites" type="button" aria-pressed="false">♡ <span>Ver favoritos</span></button>
-        </div>
-
-        <div class="catalog-filters reveal">
-          <div class="filter-group">
-            <span class="filter-label">Idade</span>
-            <div class="chip-row" id="ageFilterRow">
-              <button class="chip active" data-age="todos">Todas</button>
-              <button class="chip" data-age="bebe">0–2 anos</button>
-              <button class="chip" data-age="crianca">3–7 anos</button>
-              <button class="chip" data-age="tween">8–12 anos</button>
-              <button class="chip" data-age="esporte">Esporte</button>
-            </div>
-          </div>
-          <div class="filter-group">
-            <span class="filter-label">Material</span>
-            <div class="chip-row" id="materialFilterRow">
-              <button class="chip active" data-material="todos">Todos</button>
-              <button class="chip" data-material="Flexível">Flexível</button>
-              <button class="chip" data-material="Acetato">Acetato leve</button>
-              <button class="chip" data-material="Metal">Metal flexível</button>
-            </div>
-          </div>
-          <div class="filter-group">
-            <span class="filter-label">Cor</span>
-            <div class="color-row" id="colorFilterRow">
-              <button class="color-dot active" data-color="todas" style="--c:#17384A" aria-label="Todas as cores" title="Todas"></button>
-              <button class="color-dot" data-color="azul" style="--c:#3A7BD5" aria-label="Azul" title="Azul"></button>
-              <button class="color-dot" data-color="vermelho" style="--c:#E05252" aria-label="Vermelho" title="Vermelho"></button>
-              <button class="color-dot" data-color="verde" style="--c:#5FAE4E" aria-label="Verde" title="Verde"></button>
-              <button class="color-dot" data-color="rosa" style="--c:#F28BB4" aria-label="Rosa" title="Rosa"></button>
-              <button class="color-dot" data-color="amarelo" style="--c:#F2C230" aria-label="Amarelo" title="Amarelo"></button>
-              <button class="color-dot" data-color="roxo" style="--c:#9B59C9" aria-label="Roxo" title="Roxo"></button>
-              <button class="color-dot" data-color="menta" style="--c:#3FC1A5" aria-label="Menta" title="Menta"></button>
-            </div>
-          </div>
-        </div>
-        <div class="catalog-results-line">
-          <p class="count-note" id="countNote" aria-live="polite"></p>
-          <button class="clear-filters hidden" id="clearFilters" type="button">Limpar busca e filtros</button>
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-        <div class="empty-state hidden" id="emptyState">
-          <span class="empty-state-icon" aria-hidden="true">⌕</span>
-          <strong>Nenhum modelo encontrado</strong>
-          <p>Tente outra busca ou ajuste os filtros para ver mais opções.</p>
-          <button class="btn btn-outline" id="emptyReset" type="button">Limpar filtros</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SIMULADOR ===== -->
-    <section class="section" id="simulador">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Personalização</p>
-          <h2>Encontre a combinação <span class="hl">ideal</span></h2>
-          <p>Explore formatos, cores e opções de lentes. Você vê uma estimativa transparente antes de visitar a loja.</p>
-        </div>
-
-        <div class="builder reveal">
-          <div class="builder-preview">
-            <div class="builder-stage" id="builderStage"></div>
-            <p class="builder-model-name" id="builderModelName">Redondo clássico · Azul suave</p>
-            <dl class="sum-table">
-              <div><dt>Armação (base)</dt><dd id="sumBase">R$ 289,00</dd></div>
-              <div><dt>Lente <span id="sumLensName">— Essencial</span></dt><dd id="sumLens">inclusa</dd></div>
-              <div><dt>Acessórios</dt><dd id="sumExtra">—</dd></div>
-              <div class="sum-total"><dt>Total estimado</dt><dd id="builderTotal">R$ 289,00</dd></div>
-            </dl>
-            <p class="builder-installments" id="builderInstallments">ou 10x de R$ 28,90 sem juros</p>
-          </div>
-
-          <div class="builder-options">
-            <div class="option-group">
-              <h3>1 · Formato</h3>
-              <div class="chip-row" id="shapeRow">
-                <button class="chip active" data-shape="round" data-label="Redondo clássico">Redondo</button>
-                <button class="chip" data-shape="square" data-label="Quadrado moderno">Quadrado</button>
-                <button class="chip" data-shape="oval" data-label="Oval suave">Oval</button>
-                <button class="chip" data-shape="sport" data-label="Esporte anatômico">Esporte</button>
-              </div>
-            </div>
-            <div class="option-group">
-              <h3>2 · Cor</h3>
-              <div class="swatch-row" id="swatchRow" role="radiogroup" aria-label="Cor da armação">
-                <button class="swatch active" data-color="#3A7BD5" data-colorname="Azul suave" data-colorkey="azul" style="--c:#3A7BD5" aria-label="Azul"></button>
-                <button class="swatch" data-color="#E05252" data-colorname="Vermelho" data-colorkey="vermelho" style="--c:#E05252" aria-label="Vermelho"></button>
-                <button class="swatch" data-color="#5FAE4E" data-colorname="Verde" data-colorkey="verde" style="--c:#5FAE4E" aria-label="Verde"></button>
-                <button class="swatch" data-color="#F28BB4" data-colorname="Rosa" data-colorkey="rosa" style="--c:#F28BB4" aria-label="Rosa"></button>
-                <button class="swatch" data-color="#F2C230" data-colorname="Amarelo" data-colorkey="amarelo" style="--c:#F2C230" aria-label="Amarelo"></button>
-                <button class="swatch" data-color="#9B59C9" data-colorname="Roxo" data-colorkey="roxo" style="--c:#9B59C9" aria-label="Roxo"></button>
-                <button class="swatch" data-color="#3FC1A5" data-colorname="Menta" data-colorkey="menta" style="--c:#3FC1A5" aria-label="Menta"></button>
-              </div>
-              <p class="selected-color">Cor selecionada: <strong id="selectedColorName">Azul suave</strong></p>
-            </div>
-            <div class="option-group">
-              <h3>3 · Lente <small>(a Essencial já está inclusa)</small></h3>
-              <div class="lens-grid" id="lensGrid">
-                <label class="lens-row active"><input type="radio" name="lens" value="0" checked /><span><strong>Essencial</strong><small>conforme a prescrição</small></span><em>incluída</em></label>
-                <label class="lens-row"><input type="radio" name="lens" value="90" /><span><strong>Antirreflexo</strong><small>menos brilho em telas e quadro</small></span><em>+ R$ 90</em></label>
-                <label class="lens-row"><input type="radio" name="lens" value="120" /><span><strong>Filtro de luz azul</strong><small>para uso frequente de telas</small></span><em>+ R$ 120</em></label>
-                <label class="lens-row"><input type="radio" name="lens" value="190" /><span><strong>Fotocromática</strong><small>escurece sob luz solar</small></span><em>+ R$ 190</em></label>
-              </div>
-            </div>
-            <div class="option-group">
-              <h3>4 · Acessórios</h3>
-              <div class="extra-list">
-                <label class="extra-row"><input type="checkbox" id="extraCord" /> Cordinha de segurança <em>+ R$ 29</em></label>
-                <label class="extra-row"><input type="checkbox" id="extraCase" checked /> Estojo e flanela <em>inclusos</em></label>
-              </div>
-            </div>
-            <button class="btn btn-primary btn-lg btn-block" id="builderCta">Experimentar esse modelo na loja</button>
-            <p class="builder-note">A configuração vai anexada ao agendamento. Nada é cobrado online.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -333,7 +189,7 @@
             <div><dt>Haste</dt><dd id="guideHaste">110–120 mm</dd></div>
           </dl>
           <p class="guide-tip" id="guideTip">Prefira faixa elástica macia e armação sem partes rígidas expostas.</p>
-          <button class="btn btn-primary" id="guideBtn" type="button">Ver modelos desta idade</button>
+          <button class="btn btn-primary" id="guideBtn" type="button">Agendar consulta</button>
         </div>
       </div>
     </section>
@@ -489,7 +345,7 @@
               </select>
             </label>
             <label>Algo para a gente saber? <small>(opcional)</small>
-              <textarea id="fNotes" rows="2" placeholder="Ex.: primeira consulta; montamos um modelo no simulador…"></textarea>
+              <textarea id="fNotes" rows="2" placeholder="Ex.: primeira consulta ou alguma necessidade específica…"></textarea>
             </label>
             <p class="form-error hidden" id="formError" role="alert"></p>
             <button type="submit" class="btn btn-primary btn-lg btn-block">Solicitar agendamento</button>
@@ -536,8 +392,6 @@
       </div>
       <nav aria-label="Links do rodapé">
         <h4>Navegação</h4>
-        <a href="#colecao">Coleção</a>
-        <a href="#simulador">Monte o seu</a>
         <a href="#servicos">Serviços</a>
         <a href="#blog">Blog dos pais</a>
         <a href="#contato">Agendar consulta</a>
@@ -574,8 +428,6 @@
       <a href="#contato" class="btn btn-primary" id="blogModalCta">Agendar uma consulta</a>
     </div>
   </div>
-
-  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/script.js"></script>
 </body>
