@@ -6,6 +6,14 @@
 (function () {
   'use strict';
 
+  /* ---------- Sempre abrir no topo da página ---------- */
+  // Impede que o navegador restaure a rolagem anterior (abrir no final da página).
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) window.scrollTo(0, 0);
+  window.addEventListener('load', () => {
+    if (!location.hash) window.scrollTo(0, 0);
+  });
+
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
